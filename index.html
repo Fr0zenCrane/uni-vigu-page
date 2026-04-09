@@ -1,35 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uni-ViGU: Unified Video Generation and Understanding</title>
+  <meta name="description" content="Uni-ViGU: Towards Unified Video Generation and Understanding via A Diffusion-Based Video Generator">
 
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #111;
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-        }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-        h1 {
-            color: #fff;
-            font-size: 4rem;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            font-weight: 300;
-        }
-    </style>
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-    <h1>Coming Soon</h1>
+
+<!-- ===== Navigation ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">Uni-ViGU</a>
+    <ul class="nav-links">
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#citation">Citation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== Hero Section ===== -->
+<header class="hero" id="hero">
+  <div class="container">
+    <h1 class="paper-title">
+      Uni-ViGU: <span class="title-highlight">Towards Unified Video Generation and Understanding</span> via A Diffusion-Based Video Generator
+    </h1>
+
+    <div class="authors">
+      <span class="author">Luozheng Qin<sup>1,*</sup></span>
+      <span class="author">Jia Gong<sup>1,*&dagger;</sup></span>
+      <span class="author">Qian Qiao<sup>3,*</sup></span>
+      <span class="author">Tianjiao Li<sup>4</sup></span>
+      <span class="author">Li Xu<sup>4</sup></span>
+      <span class="author">Haoyu Pan<sup>1</sup></span>
+      <span class="author">Chao Qu<sup>2,1</sup></span>
+      <span class="author">Zhiyu Tan<sup>2,1</sup></span>
+      <span class="author">Hao Li<sup>2,1&dagger;</sup></span>
+    </div>
+
+    <div class="affiliations">
+      <span class="affiliation"><sup>1</sup> Shanghai Academy of AI for Science</span>
+      <span class="affiliation"><sup>2</sup> Fudan University</span>
+      <span class="affiliation"><sup>3</sup> Independent Researcher</span>
+      <span class="affiliation"><sup>4</sup> Singapore University of Technology and Design</span>
+    </div>
+
+    <div class="footnotes">
+      <span>* Equal contribution</span>
+      <span>&dagger; Corresponding author</span>
+    </div>
+
+    <div class="hero-links">
+      <a href="#" class="btn btn-primary"><i class="fas fa-file-pdf"></i> Paper</a>
+      <a href="https://github.com/Fr0zenCrane/Uni-ViGU" class="btn btn-secondary"><i class="fab fa-github"></i> Code</a>
+      <a href="#" class="btn btn-secondary"><i class="fas fa-database"></i> Model</a>
+      <a href="#demo" class="btn btn-accent"><i class="fas fa-play-circle"></i> Demo</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Teaser ===== -->
+<section class="teaser" id="teaser">
+  <div class="container">
+    <div class="teaser-card">
+      <div class="teaser-visual">
+        <!-- Replace with an actual teaser figure/image -->
+        <div class="teaser-placeholder">
+          <div class="teaser-diagram">
+            <div class="teaser-flow">
+              <div class="teaser-node teaser-prompt">
+                <i class="fas fa-comment-dots"></i>
+                <span>Single Prompt</span>
+              </div>
+              <div class="teaser-arrow"><i class="fas fa-arrow-right"></i></div>
+              <div class="teaser-node teaser-model">
+                <i class="fas fa-brain"></i>
+                <span>Uni-ViGU</span>
+              </div>
+              <div class="teaser-arrow"><i class="fas fa-arrow-right"></i></div>
+              <div class="teaser-outputs">
+                <div class="teaser-node teaser-video">
+                  <i class="fas fa-film"></i>
+                  <span>Video</span>
+                </div>
+                <div class="teaser-plus">+</div>
+                <div class="teaser-node teaser-text">
+                  <i class="fas fa-align-left"></i>
+                  <span>Text</span>
+                </div>
+              </div>
+            </div>
+            <p class="teaser-caption">One unified diffusion model jointly generates video and text from a single prompt.</p>
+          </div>
+        </div>
+        <!-- To add a real teaser image, uncomment below and place image in static/images/ -->
+        <!-- <img src="static/images/teaser.png" alt="Uni-ViGU teaser figure"> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Abstract ===== -->
+<section class="section" id="abstract">
+  <div class="container">
+    <h2 class="section-title">Abstract</h2>
+    <div class="abstract-content">
+      <p>
+        <!-- PLACEHOLDER: Replace with actual abstract -->
+        Recent advances in video generation and video understanding have largely been driven by separate model families &mdash; diffusion-based generators and autoregressive language models, respectively. In this work, we present <strong>Uni-ViGU</strong>, a unified framework that bridges video generation and understanding within a single diffusion-based video generator. Our key insight is that a diffusion model, traditionally used only for pixel-level generation, can be extended to jointly produce both visual and textual outputs from a shared prompt, enabling a seamless integration of generation and understanding capabilities.
+      </p>
+      <p>
+        Through a carefully designed architecture and training strategy, Uni-ViGU generates high-quality videos while simultaneously producing coherent textual descriptions &mdash; all within one forward diffusion/denoising process. The model leverages flow matching to iteratively refine both modalities, and we demonstrate that video and text co-evolve meaningfully across denoising steps. Extensive experiments show that Uni-ViGU achieves competitive results on both video generation and understanding benchmarks, offering a new paradigm for multimodal unification.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Method / Pipeline ===== -->
+<section class="section section-alt" id="method">
+  <div class="container">
+    <h2 class="section-title">Method</h2>
+    <p class="section-subtitle">
+      Uni-ViGU unifies video generation and understanding through a diffusion-based architecture that jointly denoises visual and textual representations.
+    </p>
+    <div class="pipeline-figure">
+      <img src="static/figures/pipeline.png" alt="Uni-ViGU pipeline overview" class="pipeline-img">
+      <a href="static/figures/pipeline.pdf" target="_blank" class="pipeline-link">
+        <i class="fas fa-expand-alt"></i> View full pipeline figure (PDF)
+      </a>
+    </div>
+    <div class="method-highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Unified Architecture</h3>
+        <p>A single diffusion backbone processes both video and text tokens, eliminating the need for separate generation and understanding models.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-wave-square"></i></div>
+        <h3>Flow Matching</h3>
+        <p>The model employs flow matching for iterative denoising, enabling smooth and interpretable generation trajectories for both modalities.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-sync-alt"></i></div>
+        <h3>Joint Denoising</h3>
+        <p>Video frames and text tokens are co-denoised in a shared process, allowing them to inform and refine each other at every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Interactive Demo Section ===== -->
+<section class="section demo-section" id="demo">
+  <div class="demo-container">
+    <h2 class="section-title">Unified Generation Demo</h2>
+    <p class="section-subtitle">
+      Uni-ViGU jointly generates video and text from a single prompt through a shared denoising process.
+      Use the step slider to inspect the denoising trajectory and observe how both modalities co-evolve.
+    </p>
+
+    <!-- Demo example selector (populated dynamically from manifest) -->
+    <div class="demo-selector">
+      <!-- Demo tabs are generated by JavaScript from static/demos-manifest.json -->
+      <span class="loading-demos"><i class="fas fa-spinner fa-spin"></i> Loading demos...</span>
+    </div>
+
+    <!-- Demo viewer card -->
+    <div class="demo-viewer">
+
+      <!-- Prompt -->
+      <div class="demo-prompt-bar">
+        <span class="prompt-label"><i class="fas fa-terminal"></i> Prompt</span>
+        <p class="prompt-text" id="demo-prompt">A golden retriever running through a sunlit meadow, wildflowers swaying in the breeze.</p>
+      </div>
+
+      <!-- ═══ PART 1: Denoising Trajectory (Process) ═══ -->
+      <div class="traj-section">
+        <div class="traj-header">
+          <div class="traj-title-row">
+            <span class="traj-icon"><i class="fas fa-route"></i></span>
+            <h3>Denoising Trajectory</h3>
+          </div>
+          <span class="traj-step-badge" id="step-display">Step <strong>0</strong> / 49</span>
+        </div>
+
+        <!-- Step slider -->
+        <div class="step-controls">
+          <div class="step-row">
+            <button class="ctrl-btn" id="play-btn" title="Auto-play"><i class="fas fa-play"></i></button>
+            <button class="ctrl-btn ctrl-btn-sm" id="speed-btn" title="Speed">1&times;</button>
+            <div class="slider-wrap">
+              <input type="range" id="step-slider" min="0" max="49" value="0" class="step-slider">
+            </div>
+          </div>
+          <div class="step-endpoints">
+            <span class="ep"><i class="fas fa-random"></i> Pure Noise (t=1)</span>
+            <span class="ep"><i class="fas fa-check-circle"></i> Converged (t=0)</span>
+          </div>
+        </div>
+
+        <!-- Side-by-side panels: visual state + text state -->
+        <div class="state-panels">
+          <!-- Visual state panel -->
+          <div class="panel panel-visual">
+            <div class="panel-head">
+              <span class="panel-badge badge-visual"><i class="fas fa-film"></i> Visual State</span>
+              <span class="panel-tag" id="visual-step-tag">t = 1.000</span>
+            </div>
+            <div class="montage" id="montage">
+              <div class="montage-frame" data-frame="0">
+                <div class="frame-box"><div class="frame-noise"></div><span class="frame-ph"><i class="fas fa-image"></i></span></div>
+                <span class="frame-label">Early</span>
+              </div>
+              <div class="montage-frame" data-frame="1">
+                <div class="frame-box"><div class="frame-noise"></div><span class="frame-ph"><i class="fas fa-image"></i></span></div>
+                <span class="frame-label">Middle</span>
+              </div>
+              <div class="montage-frame" data-frame="2">
+                <div class="frame-box"><div class="frame-noise"></div><span class="frame-ph"><i class="fas fa-image"></i></span></div>
+                <span class="frame-label">Late</span>
+              </div>
+            </div>
+            <p class="montage-note">Temporal frames sampled from the intermediate video at this step</p>
+          </div>
+
+          <!-- Unified connector -->
+          <div class="panel-connector">
+            <div class="conn-line"></div>
+            <span class="conn-badge"><i class="fas fa-link"></i><br>Unified</span>
+            <div class="conn-line"></div>
+          </div>
+
+          <!-- Text state panel -->
+          <div class="panel panel-text">
+            <div class="panel-head">
+              <span class="panel-badge badge-text"><i class="fas fa-align-left"></i> Text State</span>
+              <span class="panel-tag" id="text-step-tag">t = 1.000</span>
+            </div>
+            <div class="text-state-box" id="text-state-box">
+              <p class="text-state" id="text-state"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual separator -->
+      <div class="section-sep"><div class="sep-line"></div></div>
+
+      <!-- ═══ PART 2: Final Generated Video (Result) ═══ -->
+      <div class="result-section">
+        <div class="result-header">
+          <div class="traj-title-row">
+            <span class="traj-icon result-icon"><i class="fas fa-video"></i></span>
+            <h3>Final Generated Video</h3>
+          </div>
+          <span class="result-dim">832 &times; 480</span>
+        </div>
+        <div class="final-video-wrap" id="final-video-wrap">
+          <div class="final-video-ph" id="final-video-ph">
+            <i class="fas fa-play-circle"></i>
+            <p>Final generated video</p>
+            <small>Place .mp4 in static/videos/demos/</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Explanation -->
+    <div class="demo-explanation">
+      <div class="explanation-card">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>How to read this demo:</strong>
+          The slider controls the denoising step in the flow-matching process.
+          At step 0, both visual and text states begin as noise.
+          As you advance the slider, both modalities are jointly refined through the unified diffusion process.
+          The <em>visual state</em> panel shows sampled temporal frames from the intermediate video,
+          while the <em>text state</em> panel shows the corresponding intermediate textual output.
+          The <em>final video</em> below is the fully-denoised result, playable independently.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Citation ===== -->
+<section class="section" id="citation">
+  <div class="container">
+    <h2 class="section-title">Citation</h2>
+    <div class="citation-block">
+      <button class="copy-btn" id="copy-citation" title="Copy to clipboard">
+        <i class="fas fa-copy"></i> Copy
+      </button>
+      <pre><code id="bibtex">@article{qin2025univigu,
+  title   = {Uni-ViGU: Towards Unified Video Generation and Understanding
+             via A Diffusion-Based Video Generator},
+  author  = {Qin, Luozheng and Gong, Jia and Qiao, Qian
+             and Li, Tianjiao and Xu, Li and Pan, Haoyu and Qu, Chao
+             and Li, Hao},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Acknowledgements ===== -->
+<section class="section section-alt" id="acknowledgements">
+  <div class="container">
+    <h2 class="section-title">Acknowledgements</h2>
+    <p class="ack-text">
+      <!-- PLACEHOLDER: Replace with actual acknowledgements -->
+      We appreciate the Diffusers and the Flow Matching — the two codebases this project is built upon.
+    </p>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>Uni-ViGU &copy; 2025. Website template for academic project pages.</p>
+    <p class="footer-links">
+      <a href="#">Paper</a> &middot;
+      <a href="#">Code</a> &middot;
+      <a href="#">Contact</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="static/js/main.js"></script>
 </body>
 </html>
